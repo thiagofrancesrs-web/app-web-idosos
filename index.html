@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -39,25 +40,24 @@
                 </div>
             </div>
             
-            <div class="flex items-center gap-2 sm:gap-3">
-                <
-                <div id="userHeaderInfo" class="hidden flex items-center gap-2 sm:gap-3">
-                    <div class="text-right hidden sm:block">
-                        <p id="headerUserName" class="text-sm font-semibold text-slate-800"></p>
-                        <p id="headerUserRole" class="text-xs text-slate-500"></p>
-                    </div>
-                    <button onclick="openPublishModal()" class="flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors">
-                        <i data-lucide="globe" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline">Guia Publicar</span>
-                    </button>
-                    <button onclick="logout()" class="flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
-                        <i data-lucide="log-out" class="w-4 h-4"></i>
-                        <span>Sair</span>
-                    </button>
+            <div id="userHeaderInfo" class="hidden flex items-center gap-2 sm:gap-3">
+                <div class="text-right hidden sm:block">
+                    <p id="headerUserName" class="text-sm font-semibold text-slate-800"></p>
+                    <p id="headerUserRole" class="text-xs text-slate-500"></p>
                 </div>
+                <button onclick="openPublishModal()" class="flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Guia Publicar</span>
+                </button>
+                <button onclick="logout()" class="flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>Sair</span>
+                </button>
             </div>
         </div>
     </header>
+
+    <!-- Indicador de Sincronização em Nuvem -->
     <div id="syncBanner" class="bg-emerald-600 text-white text-xs font-semibold py-1.5 px-4 text-center hidden">
         <span class="inline-flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
@@ -423,20 +423,18 @@
             </div>
 
             <div class="space-y-4 text-sm text-slate-600">
-                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-blue-900">
-                    <p 
-                </div>
                 <div class="space-y-2">
-                    <p class="font-bold text-slate-800">2. Como colocar no ar na Hostinger (2 minutos):</p>
+                    <p class="font-bold text-slate-800">1. Como colocar no ar na Hostinger (2 minutos):</p>
                     <ol class="list-decimal list-inside space-y-1.5 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200">
                         <li>Acesse o painel <strong>hPanel da Hostinger</strong> no plano <strong>revixiastudio.com.br</strong>.</li>
                         <li>Vá em <strong>Domínios &rarr; Subdomínios</strong> e crie o subdomínio <strong>app</strong> (ficará <code class="bg-slate-200 px-1 rounded">app.revixiastudio.com.br</code>).</li>
                         <li>Abra o <strong>Gerenciador de Arquivos</strong> dentro da pasta criada para o subdomínio <code class="bg-slate-200 px-1 rounded">app</code>.</li>
-                        <li>Apague o arquivo <code class="bg-slate-200 px-1 rounded">default.php</code> (se houver) e envie o arquivo <strong>index.html</strong> que você acabou de baixar.</li>
+                        <li>Apague o arquivo <code class="bg-slate-200 px-1 rounded">default.php</code> (se houver) e envie o arquivo <strong>index.html</strong>.</li>
                     </ol>
                 </div>
+
                 <div class="space-y-2">
-                    <p class="font-bold text-slate-800">3. Como instalar no celular do Idoso e da Família:</p>
+                    <p class="font-bold text-slate-800">2. Como instalar no celular do Idoso e da Família:</p>
                     <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 p-4 rounded-xl space-y-1">
                         <p><strong>No Android (Chrome):</strong> Abra <code class="font-bold">app.revixiastudio.com.br</code>, toque nos 3 pontinhos (⋮) e escolha <strong>"Adicionar à tela inicial"</strong>.</p>
                         <p><strong>No iPhone (Safari):</strong> Abra o link, toque no ícone de compartilhar e escolha <strong>"Adicionar à Tela de Início"</strong>.</p>
@@ -449,8 +447,7 @@
             </div>
         </div>
     </div>
-    <
-    </div>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -1034,17 +1031,6 @@
             lucide.createIcons();
         };
 
-        function getCleanHtmlString() {
-            const clone = document.documentElement.cloneNode(true);
-            const toastContainer = clone.querySelector('#toastContainer');
-            if (toastContainer) toastContainer.innerHTML = '';
-            const copyModal = clone.querySelector('#copyCodeModal');
-            if (copyModal) copyModal.classList.add('hidden');
-            return '<!DOCTYPE html>\n' + clone.outerHTML;
-        }
-            }
-        };
-
         // ==========================================
         // FUNÇÕES DO PAINEL DO IDOSO
         // ==========================================
@@ -1057,6 +1043,7 @@
                 container.innerHTML = `<p class="text-center text-slate-500 py-4">Nenhum remédio cadastrado pela sua família ainda.</p>`;
                 return;
             }
+
             container.innerHTML = meds.map(med => {
                 let statusBanner = '';
                 if (med.status === 'taken') {
@@ -1064,6 +1051,7 @@
                 } else if (med.status === 'not_taken') {
                     statusBanner = `<div class="bg-red-50 text-red-700 text-sm font-bold px-4 py-2 rounded-xl mb-3 flex items-center gap-2"><i data-lucide="alert-circle" class="w-5 h-5"></i> Sua família já foi avisada que você não tomou</div>`;
                 }
+
                 return `
                     <div class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50/70">
                         <div class="flex items-center justify-between mb-3">
