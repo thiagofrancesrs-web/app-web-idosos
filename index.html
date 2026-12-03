@@ -440,7 +440,6 @@
                         <li>Apague o arquivo <code class="bg-slate-200 px-1 rounded">default.php</code> (se houver) e envie o arquivo <strong>index.html</strong> que você acabou de baixar.</li>
                     </ol>
                 </div>
-
                 <div class="space-y-2">
                     <p class="font-bold text-slate-800">3. Como instalar no celular do Idoso e da Família:</p>
                     <div class="text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 p-4 rounded-xl space-y-1">
@@ -455,25 +454,8 @@
             </div>
         </div>
     </div>
-
-    <!-- Modal de Cópia Manual (Fallback para Celular) -->
-    <div id="copyCodeModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
-            <div class="flex items-center justify-between mb-3">
-                <h3 class="text-lg font-bold text-slate-900">Código Pronto (index.html)</h3>
-                <button onclick="closeModal('copyCodeModal')" class="text-slate-400 hover:text-slate-600">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <p class="text-xs text-slate-500 mb-3">Toque na caixa abaixo, selecione tudo e copie para colar no arquivo <strong>index.html</strong> lá no GitHub:</p>
-            <textarea id="rawCodeArea" readonly rows="8" class="w-full p-3 text-xs font-mono bg-slate-100 border border-slate-300 rounded-xl focus:outline-none"></textarea>
-            <div class="flex gap-2 mt-4">
-                <button onclick="selectAndExecCopy()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-2.5 rounded-xl">Selecionar e Copiar</button>
-                <button onclick="closeModal('copyCodeModal')" class="px-4 py-2.5 border border-slate-300 text-slate-700 font-semibold text-sm rounded-xl">Fechar</button>
-            </div>
-        </div>
+    <
     </div>
-
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
