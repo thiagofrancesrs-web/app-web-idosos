@@ -40,10 +40,7 @@
             </div>
             
             <div class="flex items-center gap-2 sm:gap-3">
-                <button onclick="copyHtmlCode()" class="flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm transition-colors">
-                    <i data-lucide="copy" class="w-4 h-4"></i>
-                    <span>Copiar Código</span>
-                </button>
+                <
                 <div id="userHeaderInfo" class="hidden flex items-center gap-2 sm:gap-3">
                     <div class="text-right hidden sm:block">
                         <p id="headerUserName" class="text-sm font-semibold text-slate-800"></p>
@@ -61,8 +58,6 @@
             </div>
         </div>
     </header>
-
-    <!-- Indicador de Sincronização em Nuvem -->
     <div id="syncBanner" class="bg-emerald-600 text-white text-xs font-semibold py-1.5 px-4 text-center hidden">
         <span class="inline-flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
@@ -1047,30 +1042,6 @@
             if (copyModal) copyModal.classList.add('hidden');
             return '<!DOCTYPE html>\n' + clone.outerHTML;
         }
-
-        window.copyHtmlCode = function() {
-            const htmlContent = getCleanHtmlString();
-            const textArea = document.getElementById('rawCodeArea');
-            textArea.value = htmlContent;
-            document.getElementById('copyCodeModal').classList.remove('hidden');
-            lucide.createIcons();
-            selectAndExecCopy();
-        };
-
-        window.selectAndExecCopy = function() {
-            const textArea = document.getElementById('rawCodeArea');
-            textArea.focus();
-            textArea.select();
-            textArea.setSelectionRange(0, textArea.value.length);
-            try {
-                const ok = document.execCommand('copy');
-                if (ok) {
-                    showToast('Código copiado!', 'Agora abra o GitHub, crie o arquivo index.html e cole.', 'success');
-                } else {
-                    showToast('Selecione e copie', 'Use o menu do seu celular na caixa de texto acima para copiar.', 'info');
-                }
-            } catch (e) {
-                showToast('Selecione e copie', 'Toque e segure na caixa acima -> Selecionar tudo -> Copiar.', 'info');
             }
         };
 
@@ -1086,7 +1057,6 @@
                 container.innerHTML = `<p class="text-center text-slate-500 py-4">Nenhum remédio cadastrado pela sua família ainda.</p>`;
                 return;
             }
-
             container.innerHTML = meds.map(med => {
                 let statusBanner = '';
                 if (med.status === 'taken') {
@@ -1094,7 +1064,6 @@
                 } else if (med.status === 'not_taken') {
                     statusBanner = `<div class="bg-red-50 text-red-700 text-sm font-bold px-4 py-2 rounded-xl mb-3 flex items-center gap-2"><i data-lucide="alert-circle" class="w-5 h-5"></i> Sua família já foi avisada que você não tomou</div>`;
                 }
-
                 return `
                     <div class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50/70">
                         <div class="flex items-center justify-between mb-3">
