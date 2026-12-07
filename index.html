@@ -74,16 +74,6 @@
         <!-- TELA DE AUTENTICAÇÃO -->
         <section id="authView" class="max-w-md mx-auto">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <!-- Abas Login / Cadastro -->
-                <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50">
-                    <button id="tabLogin" onclick="switchAuthTab('login')" class="py-3.5 text-sm font-bold text-blue-600 border-b-2 border-blue-600 bg-white">
-                        Entrar no Sistema
-                    </button>
-                    <button id="tabRegister" onclick="switchAuthTab('register')" class="py-3.5 text-sm font-semibold text-slate-500 hover:text-slate-700">
-                        Cadastrar Família
-                    </button>
-                </div>
-
                 <div class="p-6 sm:p-8">
                     <!-- Formulário de Login -->
                     <form id="loginForm" class="space-y-4">
@@ -122,6 +112,8 @@
                                 </button>
                             </div>
                         </div>
+
+                        <p class="text-center text-sm text-slate-500 mt-4">Ainda não tem conta? <button type="button" onclick="switchAuthTab('register')" class="font-bold text-blue-600 hover:underline">Cadastrar Família</button></p>
                     </form>
 
                     <!-- Formulário de Cadastro da Família -->
@@ -152,6 +144,8 @@
                         <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl shadow-sm transition-all">
                             Criar Conta e Começar
                         </button>
+
+                        <p class="text-center text-sm text-slate-500 mt-4">Já tem conta? <button type="button" onclick="switchAuthTab('login')" class="font-bold text-blue-600 hover:underline">Voltar para o login</button></p>
                     </form>
                 </div>
             </div>
@@ -668,13 +662,13 @@
             if (tab === 'login') {
                 loginForm.classList.remove('hidden');
                 registerForm.classList.add('hidden');
-                tabLogin.className = 'py-3.5 text-sm font-bold text-blue-600 border-b-2 border-blue-600 bg-white';
-                tabRegister.className = 'py-3.5 text-sm font-semibold text-slate-500 hover:text-slate-700';
+                if (tabLogin) tabLogin.className = 'py-3.5 text-sm font-bold text-blue-600 border-b-2 border-blue-600 bg-white';
+                if (tabRegister) tabRegister.className = 'py-3.5 text-sm font-semibold text-slate-500 hover:text-slate-700';
             } else {
                 loginForm.classList.add('hidden');
                 registerForm.classList.remove('hidden');
-                tabRegister.className = 'py-3.5 text-sm font-bold text-blue-600 border-b-2 border-blue-600 bg-white';
-                tabLogin.className = 'py-3.5 text-sm font-semibold text-slate-500 hover:text-slate-700';
+                if (tabRegister) tabRegister.className = 'py-3.5 text-sm font-bold text-blue-600 border-b-2 border-blue-600 bg-white';
+                if (tabLogin) tabLogin.className = 'py-3.5 text-sm font-semibold text-slate-500 hover:text-slate-700';
             }
         };
 
