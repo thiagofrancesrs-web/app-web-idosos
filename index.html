@@ -79,7 +79,7 @@
                     <form id="loginForm" class="space-y-4">
                         <div class="text-center mb-6">
                             <h2 class="text-xl font-bold text-slate-900">Bem-vindo de volta</h2>
-                            <p class="text-sm text-slate-500 mt-1">Acesse como Familiar ou Idoso</p>
+                            <p class="text-sm text-slate-500 mt-1">Digite seu e-mail e sua senha para acessar</p>
                         </div>
 
                         <div>
@@ -99,19 +99,7 @@
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
 
-                        <!-- Contas de Demonstração Rápida -->
-                        <div class="mt-6 pt-5 border-t border-slate-100">
-                            <div class="grid grid-cols-2 gap-2">
-                                <button type="button" onclick="quickLogin('familia@teste.com', '123456')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 px-3 rounded-lg transition flex items-center justify-center gap-1.5">
-                                    <i data-lucide="users" class="w-3.5 h-3.5 text-blue-600"></i>
-                                    Entrar como Família
-                                </button>
-                                <button type="button" onclick="quickLogin('idoso@teste.com', '123456')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 px-3 rounded-lg transition flex items-center justify-center gap-1.5">
-                                    <i data-lucide="user" class="w-3.5 h-3.5 text-emerald-600"></i>
-                                    Entrar como Idoso
-                                </button>
-                            </div>
-                        </div>
+                        <p class="text-xs text-slate-400 text-center mt-6 pt-5 border-t border-slate-100">Acesso somente com o e-mail e a senha cadastrados. Não há entrada automática nem conta de demonstração.</p>
 
                         <p class="text-center text-sm text-slate-500 mt-4">Ainda não tem conta? <button type="button" onclick="switchAuthTab('register')" class="font-bold text-blue-600 hover:underline">Cadastrar Família</button></p>
                     </form>
@@ -194,7 +182,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Senha de Acesso</label>
-                                <input type="text" id="elderPassword" required minlength="6" placeholder="Ex: 123456"
+                                <input type="text" id="elderPassword" required minlength="6" placeholder="Crie uma senha (mín. 6 caracteres)"
                                     class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
                             </div>
                             <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-3 rounded-xl transition">
@@ -208,42 +196,72 @@
                         <div class="flex items-center justify-between mb-3">
                             <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-400/10 px-2.5 py-1 rounded-md">Pix & Crédito • InfinitePay</span>
                         </div>
-                        <h3 class="text-lg font-bold mb-1">Assinatura Mensal</h3>
-                        <p class="text-xs text-slate-300 mb-4">Selecione conforme o número de familiares conectados por idoso:</p>
-                        
+                        <h3 class="text-lg font-bold mb-1">Assinatura</h3>
+                        <p class="text-xs text-slate-300 mb-4">Selecione conforme o número de responsáveis e o período. Teste grátis de 10 minutos; depois é obrigatório assinar um plano para continuar.</p>
+
                         <div class="space-y-2 mb-4">
                             <label class="flex items-center justify-between p-3 rounded-xl border border-slate-700 bg-slate-800/50 cursor-pointer hover:border-emerald-500 transition">
                                 <div class="flex items-center gap-2.5">
-                                    <input type="radio" name="plan" value="small" checked class="text-emerald-500 focus:ring-emerald-500">
+                                    <input type="radio" name="plan" value="small" checked onchange="updatePlanSummary()" class="text-emerald-500 focus:ring-emerald-500">
                                     <div>
                                         <p class="text-sm font-bold">1 a 2 responsáveis</p>
-                                        <p class="text-xs text-slate-400">Ideal para casais ou filhos</p>
+                                        <p class="text-xs text-slate-400">Mensal R$ 22,99 • Trimestral R$ 59,90 • Semestral R$ 109,90 • Anual R$ 189,90</p>
                                     </div>
                                 </div>
-                                <span class="font-bold text-emerald-400">R$ 32,90</span>
+                                <span class="font-bold text-emerald-400">R$ 22,99</span>
                             </label>
 
                             <label class="flex items-center justify-between p-3 rounded-xl border border-slate-700 bg-slate-800/50 cursor-pointer hover:border-emerald-500 transition">
                                 <div class="flex items-center gap-2.5">
-                                    <input type="radio" name="plan" value="medium" class="text-emerald-500 focus:ring-emerald-500">
+                                    <input type="radio" name="plan" value="medium" onchange="updatePlanSummary()" class="text-emerald-500 focus:ring-emerald-500">
                                     <div>
                                         <p class="text-sm font-bold">3 a 4 responsáveis</p>
-                                        <p class="text-xs text-slate-400">Família conectada</p>
+                                        <p class="text-xs text-slate-400">Mensal R$ 34,99 • Trimestral R$ 85,99 • Semestral R$ 169,90 • Anual R$ 289,90</p>
                                     </div>
                                 </div>
-                                <span class="font-bold text-emerald-400">R$ 41,90</span>
+                                <span class="font-bold text-emerald-400">R$ 34,99</span>
                             </label>
 
                             <label class="flex items-center justify-between p-3 rounded-xl border border-slate-700 bg-slate-800/50 cursor-pointer hover:border-emerald-500 transition">
                                 <div class="flex items-center gap-2.5">
-                                    <input type="radio" name="plan" value="large" class="text-emerald-500 focus:ring-emerald-500">
+                                    <input type="radio" name="plan" value="large" onchange="updatePlanSummary()" class="text-emerald-500 focus:ring-emerald-500">
                                     <div>
-                                        <p class="text-sm font-bold">5 ou mais responsáveis</p>
-                                        <p class="text-xs text-slate-400">Equipe e família completa</p>
+                                        <p class="text-sm font-bold">5 a 7 responsáveis</p>
+                                        <p class="text-xs text-slate-400">Mensal R$ 49,99 • Trimestral R$ 129,90 • Semestral R$ 239,90 • Anual R$ 419,90</p>
                                     </div>
                                 </div>
-                                <span class="font-bold text-emerald-400">R$ 59,90</span>
+                                <span class="font-bold text-emerald-400">R$ 49,99</span>
                             </label>
+                        </div>
+
+                        <p class="text-xs font-bold text-slate-300 mb-2">Período</p>
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-700 bg-slate-800/50 cursor-pointer text-xs font-semibold hover:border-emerald-500 transition">
+                                <input type="radio" name="period" value="monthly" checked onchange="updatePlanSummary()" class="text-emerald-500 focus:ring-emerald-500"> Mensal
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-700 bg-slate-800/50 cursor-pointer text-xs font-semibold hover:border-emerald-500 transition">
+                                <input type="radio" name="period" value="quarterly" onchange="updatePlanSummary()" class="text-emerald-500 focus:ring-emerald-500"> Trimestral • 6x sem juros
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-700 bg-slate-800/50 cursor-pointer text-xs font-semibold hover:border-emerald-500 transition">
+                                <input type="radio" name="period" value="semiannual" onchange="updatePlanSummary()" class="text-emerald-500 focus:ring-emerald-500"> Semestral
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-700 bg-slate-800/50 cursor-pointer text-xs font-semibold hover:border-emerald-500 transition">
+                                <input type="radio" name="period" value="annual" onchange="updatePlanSummary()" class="text-emerald-500 focus:ring-emerald-500"> Anual
+                            </label>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 rounded-xl border border-slate-700 bg-slate-800/50 mb-4">
+                            <div>
+                                <p class="text-sm font-bold">Idosos extras</p>
+                                <p class="text-xs text-slate-400">+ R$ 20,99 por mês por idoso extra. Limite máximo de 15 idosos por conta.</p>
+                            </div>
+                            <input type="number" id="extraElders" min="0" max="14" value="0" onchange="updatePlanSummary()" class="w-16 px-2 py-2 rounded-lg bg-slate-900 border border-slate-600 text-white text-center font-bold outline-none">
+                        </div>
+
+                        <div class="bg-slate-800/70 border border-emerald-500/40 rounded-xl p-3 mb-4 text-center">
+                            <p class="text-xs text-slate-400">Total da assinatura</p>
+                            <p id="planTotalDisplay" class="text-xl font-black text-emerald-400">R$ 22,99</p>
+                            <p id="planInstallmentDisplay" class="text-xs text-slate-300"></p>
                         </div>
 
                         <div class="space-y-2.5">
@@ -256,6 +274,7 @@
                                 <span>Pagar no Crédito (InfinitePay)</span>
                                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </button>
+                            <p class="text-[11px] text-slate-400 text-center">Pagamento via Pix ou cartão na InfinitePay. O link do cartão é gerado com o valor exato no site do Muse (Cuidado Familiar); aqui nesta página estática, use o Pix acima. O trimestral pode ser parcelado em 6x sem juros no cartão.</p>
                         </div>
                         <p class="text-[11px] text-center text-slate-400 mt-3">Recebedor: <strong class="text-emerald-400">Thiago Frances Rodrigues</strong></p>
                     </div>
@@ -312,6 +331,16 @@
 
     </main>
 
+    <!-- Aviso de fim do teste de 10 minutos -->
+    <div id="trialModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl text-center">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Seus 10 minutos de teste acabaram</h3>
+            <p class="text-sm text-slate-600 mb-4">Para continuar usando o Cuidado Familiar, assine um dos planos: 1 a 2 responsáveis a partir de R$ 22,99/mês, 3 a 4 a partir de R$ 34,99/mês, 5 a 7 a partir de R$ 49,99/mês. Pagamento via Pix ou cartão na InfinitePay.</p>
+            <button onclick="closeModal('trialModal'); openPixPaymentModal()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl">Ver planos e pagar via Pix</button>
+            <button onclick="closeModal('trialModal')" class="w-full mt-2 py-2.5 rounded-xl border border-slate-300 font-semibold text-slate-600 hover:bg-slate-50">Fechar</button>
+        </div>
+    </div>
+
     <!-- Modal de Pagamento Pix (QR Code + Copia e Cola) -->
     <div id="pixModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
@@ -355,6 +384,11 @@
                     <i data-lucide="copy" class="w-4 h-4"></i>
                     <span>Copiar Código Pix</span>
                 </button>
+
+                <button onclick="confirmPixPaid()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-3.5 rounded-xl shadow-sm transition">
+                    Já paguei — ativar minha assinatura
+                </button>
+                <p class="text-[11px] text-slate-400">A assinatura é liberada neste aparelho após a confirmação do pagamento pelo responsável do aplicativo.</p>
 
                 <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-400">
                     Favorecido: <strong>THIAGO FRANCES RODRIGUES</strong> • Belo Horizonte/MG
@@ -412,6 +446,11 @@
                 <div>
                     <label class="block text-sm font-semibold text-slate-700 mb-1">E-mail de Acesso</label>
                     <input type="email" id="coFamilyEmail" required placeholder="carlos@email.com"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Senha de Acesso (mín. 6 caracteres)</label>
+                    <input type="password" id="coFamilyPassword" required minlength="6" placeholder="••••••"
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
                 </div>
                 <div class="flex gap-2 pt-2">
@@ -472,26 +511,39 @@
         let cloudReady = false;
         let currentUser = null;
 
-        // Planos Oficiais: Chaves Pix Copia e Cola + Links de Crédito InfinitePay
+        // Planos Oficiais: valores por período + códigos Pix copia e cola (chave Pix de Thiago Frances Rodrigues)
+        const EXTRA_ELDER_MONTHLY_CENTS = 2099;
+        const PLAN_LIMITS = { small: 2, medium: 4, large: 7 };
+        const MAX_ELDERS = 15;
+        const TRIAL_MINUTES = 10;
         const PAYMENT_PLANS = {
             small: {
                 title: '1 a 2 responsáveis',
-                priceFormatted: 'R$ 32,90',
-                pixCode: '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc520400005303986540532.905802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525QRCCQqk8gZjlz4aeAtxg329yZ630429D8',
-                creditUrl: 'https://invoice.infinitepay.io/thiago-frances-/FPfmlFK5HK'
+                periods: {
+                    monthly: { months: 1, priceCents: 2299, priceFormatted: 'R$ 22,99', pixCode: '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc520400005303986540522.995802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525QRCCGkRcI1RxuhNCoMHHM3PPN63047E1E' },
+                    quarterly: { months: 3, priceCents: 5990, priceFormatted: 'R$ 59,90', pixCode: '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc520400005303986540559.905802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525QRCCqK4C6L7OzxedHnEiTvf2S6304D001' },
+                    semiannual: { months: 6, priceCents: 10990, priceFormatted: 'R$ 109,90', pixCode: '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc5204000053039865406109.905802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525QRCCeCXuLTQjdlblvnUj0mf2k63044994' },
+                    annual: { months: 12, priceCents: 18990, priceFormatted: 'R$ 189,90', pixCode: '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc5204000053039865406189.905802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525QRCCbAqpa8rPu7AutFjyrVUdN6304A30C' },
+                }
             },
             medium: {
                 title: '3 a 4 responsáveis',
-                priceFormatted: 'R$ 41,90',
-                pixCode: '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc520400005303986540541.905802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525QRCC1I5zssu2p0F8TAsq7BUqU63046D9A',
-                creditUrl: 'https://invoice.infinitepay.io/thiago-frances-/DYJp3e9UbM'
+                periods: {
+                    monthly: { months: 1, priceCents: 3499, priceFormatted: 'R$ 34,99', pixCode: '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc520400005303986540534.995802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525QRCCbUuqne1UkW5AriAKZVolL63040F48' },
+                    quarterly: { months: 3, priceCents: 8599, priceFormatted: 'R$ 85,99', pixCode: '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc520400005303986540585.995802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525QRCCEwxjADSLGVDV2FLKsXaH36304603E' },
+                    semiannual: { months: 6, priceCents: 16990, priceFormatted: 'R$ 169,90', pixCode: '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc5204000053039865406169.905802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525QRCCQKPZjRii8Wofa1hyudExb63041CBB' },
+                    annual: { months: 12, priceCents: 28990, priceFormatted: 'R$ 289,90', pixCode: '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc5204000053039865406289.905802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525QRCCY9oeJs6uh5B5khljwzGaD6304EAE3' },
+                }
             },
             large: {
-                title: '5 ou mais responsáveis',
-                priceFormatted: 'R$ 59,90',
-                pixCode: '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc520400005303986540559.905802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525QRCCSEOVy0assYWBVEkhADSRL63047466',
-                creditUrl: 'https://invoice.infinitepay.io/thiago-frances-/EYetjSHIjj'
-            }
+                title: '5 a 7 responsáveis',
+                periods: {
+                    monthly: { months: 1, priceCents: 4999, priceFormatted: 'R$ 49,99', pixCode: '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc520400005303986540549.995802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525QRCCjZmvYMeTZHktcDYRK6QCr63042008' },
+                    quarterly: { months: 3, priceCents: 12990, priceFormatted: 'R$ 129,90', pixCode: '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc5204000053039865406129.905802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525QRCC9pGkEhnMkhHIsfcmbXVw963042A2A' },
+                    semiannual: { months: 6, priceCents: 23990, priceFormatted: 'R$ 239,90', pixCode: '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc5204000053039865406239.905802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525QRCCwgpj3x3CMbkRUrM7Q8vOS63040D62' },
+                    annual: { months: 12, priceCents: 41990, priceFormatted: 'R$ 419,90', pixCode: '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc5204000053039865406419.905802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525QRCCTx0IBmluCWFF59MRGbbmj6304FDA7' },
+                }
+            },
         };
 
         let state = {
@@ -506,20 +558,17 @@
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     state = JSON.parse(raw);
+                    // Remover contas de demonstração antigas, se existirem no aparelho
+                    const demoIds = (state.users || []).filter(u => u.email === 'familia@teste.com' || u.email === 'idoso@teste.com').map(u => u.id);
+                    if (demoIds.length) {
+                        state.users = (state.users || []).filter(u => !demoIds.includes(u.id));
+                        state.medications = (state.medications || []).filter(m => !demoIds.includes(m.elderId));
+                        saveLocalState();
+                    }
                     return;
                 }
             } catch (e) {}
-            state = {
-                users: [
-                    { id: 'fam-1', name: 'Ana Paula (Filha)', email: 'familia@teste.com', password: '123456', role: 'family' },
-                    { id: 'eld-1', name: 'Sr. José', email: 'idoso@teste.com', password: '123456', role: 'elder', familyIds: ['fam-1'], familyNames: ['Ana Paula (Filha)'] }
-                ],
-                medications: [
-                    { id: 'med-1', elderId: 'eld-1', name: 'Losartana 50mg (Pressão)', time: '08:00', status: 'pending', updatedAt: null },
-                    { id: 'med-2', elderId: 'eld-1', name: 'Vitamina D (1 cápsula)', time: '12:30', status: 'pending', updatedAt: null }
-                ],
-                alerts: []
-            };
+            state = { users: [], medications: [], alerts: [] };
             saveLocalState();
         }
 
@@ -568,21 +617,6 @@
                 const medsCol = collection(db, 'artifacts', appId, 'public', 'data', 'medications');
                 const alertsCol = collection(db, 'artifacts', appId, 'public', 'data', 'alerts');
 
-                const demoFamRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', 'fam-1');
-                const demoSnap = await getDoc(demoFamRef);
-                if (!demoSnap.exists()) {
-                    await setDoc(demoFamRef, { id: 'fam-1', name: 'Ana Paula (Filha)', email: 'familia@teste.com', password: '123456', role: 'family' });
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', 'eld-1'), {
-                        id: 'eld-1', name: 'Sr. José', email: 'idoso@teste.com', password: '123456', role: 'elder', familyIds: ['fam-1'], familyNames: ['Ana Paula (Filha)']
-                    });
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'medications', 'med-1'), {
-                        id: 'med-1', elderId: 'eld-1', name: 'Losartana 50mg (Pressão)', time: '08:00', status: 'pending', updatedAt: null
-                    });
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'medications', 'med-2'), {
-                        id: 'med-2', elderId: 'eld-1', name: 'Vitamina D (1 cápsula)', time: '12:30', status: 'pending', updatedAt: null
-                    });
-                }
-
                 onSnapshot(usersCol, (snapshot) => {
                     state.users = snapshot.docs.map(d => d.data());
                     saveLocalState();
@@ -626,6 +660,66 @@
             if (!currentUser) return;
             if (currentUser.role === 'family') renderFamilyDashboard();
             else renderElderDashboard();
+        }
+
+        // Teste grátis de 10 minutos (esta página estática não confirma pagamento no servidor:
+        // a assinatura é registrada neste aparelho após o botão "Já paguei" e confirmada pelo responsável)
+        function trialKey() { return 'cuidado_familiar_trial_' + currentUser.id; }
+        function paidKey() { return 'cuidado_familiar_paid_' + currentUser.id; }
+        function startTrialIfNeeded() {
+            if (!localStorage.getItem(trialKey())) localStorage.setItem(trialKey(), String(Date.now()));
+        }
+        function hasActiveAccess() {
+            if (localStorage.getItem(paidKey())) return true;
+            const start = Number(localStorage.getItem(trialKey()) || 0);
+            return start && (Date.now() - start) < TRIAL_MINUTES * 60 * 1000;
+        }
+        function checkTrial() {
+            if (!currentUser) return;
+            startTrialIfNeeded();
+            const modal = document.getElementById('trialModal');
+            if (hasActiveAccess()) { modal.classList.add('hidden'); return; }
+            modal.classList.remove('hidden');
+        }
+        function formatBRL(cents) { return 'R$ ' + (cents / 100).toFixed(2).replace('.', ','); }
+        function selectedPlanKey() { return (document.querySelector('input[name="plan"]:checked') || {}).value || 'small'; }
+        function selectedPeriodKey() { return (document.querySelector('input[name="period"]:checked') || {}).value || 'monthly'; }
+        function selectedTotalCents() {
+            const plan = PAYMENT_PLANS[selectedPlanKey()];
+            const period = plan.periods[selectedPeriodKey()];
+            const extra = Math.max(0, Math.min(14, parseInt(document.getElementById('extraElders')?.value || '0', 10) || 0));
+            return period.priceCents + extra * EXTRA_ELDER_MONTHLY_CENTS * period.months;
+        }
+        window.updatePlanSummary = function() {
+            const plan = PAYMENT_PLANS[selectedPlanKey()];
+            const period = plan.periods[selectedPeriodKey()];
+            const totalEl = document.getElementById('planTotalDisplay');
+            if (!totalEl) return;
+            totalEl.textContent = formatBRL(selectedTotalCents());
+            const inst = document.getElementById('planInstallmentDisplay');
+            if (selectedPeriodKey() === 'quarterly') {
+                const per = Math.round(selectedTotalCents() / 6);
+                inst.textContent = 'Trimestral em 6x sem juros de ' + formatBRL(per) + ' no cartão (link gerado no site do Muse).';
+            } else {
+                inst.textContent = plan.title + ' • ' + period.months + (period.months === 1 ? ' mês' : ' meses');
+            }
+        };
+        // CRC16-CCITT (0xFFFF / 0x1021), o mesmo usado no Pix copia e cola
+        function pixCrc16(str) {
+            let crc = 0xFFFF;
+            for (let i = 0; i < str.length; i++) {
+                crc ^= str.charCodeAt(i) << 8;
+                for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+            }
+            return crc.toString(16).toUpperCase().padStart(4, '0');
+        }
+        function buildPixPayload(amountCents) {
+            const amt = (amountCents / 100).toFixed(2);
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let txid = 'QRCC';
+            for (let i = 0; i < 21; i++) txid += chars[Math.floor(Math.random() * chars.length)];
+            const body = '00020101021226840014BR.GOV.BCB.PIX0136e56dda50-8de3-4368-9f76-5ce63d8b94110222Pagamento thiago-franc52040000530398654' + String(amt.length).padStart(2, '0') + amt + '5802BR5924THIAGO FRANCES RODRIGUES6014BELO HORIZONTE62290525' + txid + '6304';
+            return body + pixCrc16(body);
         }
 
         window.showToast = function(title, message, type = 'info') {
@@ -672,12 +766,6 @@
             }
         };
 
-        window.quickLogin = function(email, password) {
-            document.getElementById('loginEmail').value = email;
-            document.getElementById('loginPassword').value = password;
-            document.getElementById('loginForm').dispatchEvent(new Event('submit'));
-        };
-
         document.getElementById('loginForm').addEventListener('submit', (e) => {
             e.preventDefault();
             const email = document.getElementById('loginEmail').value.trim().toLowerCase();
@@ -690,7 +778,9 @@
             }
 
             currentUser = user;
+            startTrialIfNeeded();
             renderApp();
+            checkTrial();
             showToast('Bem-vindo!', `Conectado como ${user.name}`, 'success');
         });
 
@@ -721,7 +811,9 @@
             }
 
             currentUser = newFamily;
+            startTrialIfNeeded();
             renderApp();
+            checkTrial();
             showToast('Conta criada!', 'Agora você pode cadastrar o idoso.', 'success');
         });
 
@@ -772,6 +864,12 @@
 
             if (state.users.some(u => u.email === email)) {
                 showToast('Erro', 'Este e-mail já está em uso no sistema.', 'danger');
+                return;
+            }
+
+            const myEldersCount = state.users.filter(u => u.role === 'elder' && (u.familyIds || []).includes(currentUser.id)).length;
+            if (myEldersCount >= MAX_ELDERS) {
+                showToast('Limite atingido', 'O limite máximo é de 15 idosos por conta.', 'danger');
                 return;
             }
 
@@ -993,6 +1091,13 @@
             const coName = document.getElementById('coFamilyName').value.trim();
             const coEmail = document.getElementById('coFamilyEmail').value.trim().toLowerCase();
 
+            const coPassword = document.getElementById('coFamilyPassword').value;
+            const elderForLimit = state.users.find(u => u.id === elderId);
+            const planLimit = PLAN_LIMITS[selectedPlanKey()];
+            if (elderForLimit && (elderForLimit.familyIds || []).length >= planLimit) {
+                showToast('Limite do plano', `Este plano permite até ${planLimit} responsáveis por idoso.`, 'danger');
+                return;
+            }
             let famUser = state.users.find(u => u.email === coEmail);
 
             if (!famUser) {
@@ -1000,7 +1105,7 @@
                     id: 'fam-' + Date.now(),
                     name: coName,
                     email: coEmail,
-                    password: '123456',
+                    password: coPassword,
                     role: 'family'
                 };
                 if (cloudReady && auth?.currentUser) {
@@ -1030,7 +1135,7 @@
 
             document.getElementById('addFamilyForm').reset();
             closeModal('familyModal');
-            showToast('Familiar conectado!', `${coName} já pode acessar com senha padrão 123456.`, 'success');
+            showToast('Familiar conectado!', `${coName} já pode acessar com o e-mail e a senha cadastrados.`, 'success');
         });
 
         window.deleteMedication = async function(medId) {
@@ -1048,19 +1153,31 @@
         // PAGAMENTO PIX & CRÉDITO INFINITEPAY
         // ==========================================
         window.openPixPaymentModal = function() {
-            const selected = document.querySelector('input[name="plan"]:checked').value;
-            const planData = PAYMENT_PLANS[selected];
-            if (!planData) return;
+            const planData = PAYMENT_PLANS[selectedPlanKey()];
+            const period = planData.periods[selectedPeriodKey()];
+            const extra = Math.max(0, Math.min(14, parseInt(document.getElementById('extraElders')?.value || '0', 10) || 0));
+            const total = selectedTotalCents();
+            const pixCode = extra === 0 ? period.pixCode : buildPixPayload(total);
+            const periodLabel = { monthly: 'Mensal', quarterly: 'Trimestral', semiannual: 'Semestral', annual: 'Anual' }[selectedPeriodKey()];
 
-            document.getElementById('pixPlanTitle').textContent = `Plano: ${planData.title}`;
-            document.getElementById('pixAmountDisplay').textContent = planData.priceFormatted;
-            document.getElementById('pixPayloadText').value = planData.pixCode;
+            document.getElementById('pixPlanTitle').textContent = `Plano: ${planData.title} • ${periodLabel}${extra ? ' • +' + extra + ' idoso(s) extra(s)' : ''}`;
+            document.getElementById('pixAmountDisplay').textContent = formatBRL(total);
+            document.getElementById('pixPayloadText').value = pixCode;
 
-            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(planData.pixCode)}`;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(pixCode)}`;
             document.getElementById('pixQrImage').src = qrUrl;
 
             document.getElementById('pixModal').classList.remove('hidden');
             lucide.createIcons();
+        };
+
+        window.confirmPixPaid = function() {
+            if (!currentUser) return;
+            const planData = PAYMENT_PLANS[selectedPlanKey()];
+            localStorage.setItem(paidKey(), JSON.stringify({ plan: selectedPlanKey(), period: selectedPeriodKey(), totalCents: selectedTotalCents(), paidAt: new Date().toISOString() }));
+            closeModal('pixModal');
+            document.getElementById('trialModal').classList.add('hidden');
+            showToast('Assinatura registrada', `Plano ${planData.title} registrado neste aparelho. O responsável confirma o pagamento.`, 'success');
         };
 
         window.copyPixCode = async function() {
@@ -1077,12 +1194,9 @@
         };
 
         window.checkoutCreditInfinitePay = function() {
-            const selected = document.querySelector('input[name="plan"]:checked').value;
-            const planData = PAYMENT_PLANS[selected];
-            if (!planData || !planData.creditUrl) return;
-
-            showToast('Abrindo InfinitePay Crédito...', `Plano ${planData.title} (${planData.priceFormatted})`, 'success');
-            window.open(planData.creditUrl, '_blank');
+            const planData = PAYMENT_PLANS[selectedPlanKey()];
+            const total = selectedTotalCents();
+            showToast('Pagamento no cartão', `O link do cartão na InfinitePay, no valor exato de ${formatBRL(total)} (${planData.title}), é gerado no site do Muse (Cuidado Familiar). Nesta página estática, pague via Pix ou use o link gerado no site do Muse.`, 'info');
         };
 
         // ==========================================
@@ -1218,6 +1332,7 @@
 
         initAppStorage().then(() => {
             lucide.createIcons();
+            updatePlanSummary();
         });
     </script>
 </body>
